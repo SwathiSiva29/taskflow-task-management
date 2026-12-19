@@ -1,0 +1,67 @@
+
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Inter, Arial, sans-serif; background: #f5f7fb; color: #202b40; }
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+.app-shell { min-height: 100vh; }
+.sidebar { width: 245px; background: #17243b; color: white; position: fixed; inset: 0 auto 0 0; padding: 30px 20px; display: flex; flex-direction: column; z-index: 5; }
+.brand { font-size: 24px; font-weight: 750; display: flex; align-items: center; gap: 11px; margin-bottom: 55px; }
+.brand-icon { background: #6477ed; border-radius: 10px; width: 36px; height: 36px; display: grid; place-items: center; }
+.nav-heading, .topbar-label { font-size: 11px; letter-spacing: 1.5px; color: #9ba8bc; font-weight: 700; }
+.nav-item { display: flex; align-items: center; gap: 13px; padding: 13px; border-radius: 9px; color: #c2cbda; margin-top: 9px; }
+.nav-item.active { color: white; background: #344562; }
+.sidebar-bottom { margin-top: auto; color: #aab6ca; font-size: 13px; line-height: 1.8; border-top: 1px solid #344258; padding-top: 20px; }
+.main-area { margin-left: 245px; padding: 0 42px 50px; max-width: 1600px; }
+.topbar { min-height: 88px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #e8ebf1; }
+.topbar h2 { margin: 5px 0 0; font-size: 19px; }
+.primary-button { background: #596ee8; color: white; border: 0; border-radius: 8px; padding: 11px 17px; display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }
+.primary-button:hover { background: #465bd2; }
+.welcome { display: flex; justify-content: space-between; align-items: center; padding: 35px 0 27px; }
+.welcome h1 { margin: 0 0 8px; font-size: 27px; }
+.welcome p, .section-header p { margin: 0; color: #8490a4; font-size: 14px; }
+.date-label { color: #6f7d91; font-size: 13px; background: white; padding: 10px 14px; border-radius: 8px; border: 1px solid #e9edf3; }
+.stats-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 18px; }
+.stat-card { background: white; border: 1px solid #edf0f5; border-radius: 12px; padding: 19px; box-shadow: 0 3px 12px #1a2a4408; }
+.stat-top { display: flex; align-items: center; justify-content: space-between; color: #7c899d; font-size: 13px; }
+.stat-top svg { color: #6376e8; }
+.stat-card h2 { font-size: 30px; margin: 17px 0 5px; }
+.stat-card small { color: #9aa5b5; }
+.tasks-section { background: white; border: 1px solid #edf0f5; border-radius: 13px; margin-top: 28px; padding: 25px; }
+.section-header { display: flex; justify-content: space-between; align-items: center; }
+.section-header h2 { margin: 0 0 7px; font-size: 19px; }
+.toolbar { display: flex; gap: 12px; margin: 23px 0; }
+.search-box { border: 1px solid #e5e9f0; border-radius: 8px; display: flex; align-items: center; gap: 9px; padding: 0 12px; flex: 1; color: #8c98aa; }
+.search-box input { border: 0; outline: none; padding: 11px 0; width: 100%; }
+.toolbar select, .task-form input, .task-form select, .task-form textarea { border: 1px solid #e1e6ee; border-radius: 8px; padding: 11px; background: white; color: #344057; }
+.task-list { display: grid; gap: 12px; }
+.task-card { display: flex; justify-content: space-between; align-items: center; border: 1px solid #edf0f4; border-radius: 10px; padding: 17px; }
+.task-title-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.task-title-row h3 { font-size: 15px; margin: 0; }
+.task-main > p { color: #8995a7; font-size: 13px; margin: 8px 0 12px; }
+.priority, .status { font-size: 11px; border-radius: 20px; padding: 5px 9px; font-weight: 650; }
+.priority.low { background: #e9f7ef; color: #278351; }
+.priority.medium { background: #fff5df; color: #a87613; }
+.priority.high { background: #ffebeb; color: #c14d4d; }
+.status { background: #eef1ff; color: #5669d2; }
+.status.completed { background: #e7f7ed; color: #278351; }
+.status.in-progress { background: #eaf3ff; color: #3673bc; }
+.task-meta { display: flex; gap: 13px; align-items: center; color: #8c98aa; font-size: 12px; }
+.task-actions { display: flex; gap: 8px; }
+.task-actions button, .form-heading button, .menu-button { background: transparent; border: 0; color: #8793a5; padding: 7px; }
+.task-actions button:hover { color: #596ee8; }
+.empty-state { text-align: center; padding: 48px 10px; color: #97a2b3; }
+.empty-state h3 { color: #344057; margin-bottom: 6px; }
+.empty-state p { font-size: 13px; }
+.modal-backdrop { position: fixed; inset: 0; background: #14203988; display: grid; place-items: center; padding: 20px; z-index: 10; overflow-y: auto; }
+.task-form { width: 100%; max-width: 490px; background: white; border-radius: 14px; padding: 25px; display: flex; flex-direction: column; gap: 10px; }
+.form-heading { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.form-heading h2 { margin: 0; font-size: 20px; }
+.task-form label { font-size: 13px; font-weight: 650; margin-top: 5px; }
+.task-form textarea { min-height: 85px; resize: vertical; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.form-row > div { display: flex; flex-direction: column; gap: 9px; }
+.form-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 15px; }
+.cancel-button { background: white; border: 1px solid #dfe4ec; padding: 10px 16px; border-radius: 8px; color: #596579; }
+.menu-button { display: none; }
+@media(max-width: 950px) { .stats-grid { grid-template-columns: repeat(2,1fr); } .main-area { padding: 0 24px 40px; } }
+@media(max-width: 650px) { .sidebar { transform: translateX(-100%); transition: .2s; } .sidebar.sidebar-open { transform: translateX(0); } .main-area { margin-left: 0; padding: 0 15px 30px; } .menu-button { display: block; } .topbar { gap: 10px; } .topbar .primary-button { padding: 10px; } .welcome { align-items: flex-start; gap: 12px; flex-direction: column; } .stats-grid { gap: 10px; } .stat-card { padding: 13px; } .tasks-section { padding: 15px; } .section-header .primary-button { display: none; } .task-card { align-items: flex-start; gap: 10px; } .task-actions { flex-direction: column; } .toolbar { flex-wrap: wrap; } .toolbar select { width: 100%; } }
